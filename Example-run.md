@@ -8,10 +8,10 @@ Assumes mzXML files of a given ion mode are in the current working directory.
 setwd("/path/to/my/mzxml/files")
 mzXMLfiles <- list.files(".", full.names=TRUE)
 
-# params
-
 # set this to whatever your ion mode is
 subset.polarity <- "negative"
+
+# peak-picking parameters
 
 # "non-optimized" settings listed here are based on recommended "HPLC/Orbitrap settings"
 # from Table 1 of Patti et al., 2012, "Meta-analysis of untargeted metabolomic data
@@ -38,6 +38,7 @@ centW.nSlaves = 4
 # perform peak picking with xcms
 
 library(xcms)
+
 xset_centWave = xcmsSet(mzXMLfiles,
                         method = "centWave",
                         profparam = centW.profparam,
@@ -53,5 +54,123 @@ xset_centWave = xcmsSet(mzXMLfiles,
                         mzCenterFun = centW.mzCenterFun,
                         nSlaves = centW.nSlaves
 )
+
+# loess parameters
+
+loess.missing = 1
+loess.extra = 1
+loess.smoothing = "loess"
+loess.span = c(0.2)
+loess.family = "gaussian" # want to leave outliers in for the time being
+loess.plottype = "mdevden" # none
+
+# group density settings
+
+density.bw = 5
+density.max = 50
+density.minfrac = 0.25
+density.minsamp = 2
+density.mzwid = 0.015
+density.sleep = 0
+
+# initial grouping
+
+xset_gr = group(xset_centWave,
+                method = "density",
+                bw = density.bw,
+                minfrac = density.minfrac,
+                minsamp = density.minsamp,
+                mzwid = density.mzwid,
+                max = density.max,
+                sleep = density.sleep
+)
+
+# retention time correction
+
+xset_gr.ret = retcor(xset_gr,
+                     missing = loess.missing,
+                     extra = loess.extra,
+                     smooth = "loess",
+                     span = loess.span,
+                     family = loess.family,
+                     plottype = loess.plottype,
+                     col = NULL,
+                     ty = NULL
+)
+
+# post-retcor grouping
+
+xset_gr.ret.rg = group(xset_gr.ret,
+                      method = "density",
+                      bw = density.bw,
+                      minfrac = density.minfrac,
+                      minsamp = density.minsamp,
+                      mzwid = density.mzwid,
+                      max = density.max,
+                      sleep = density.sleep
+)
+
+# fill missing peaks
+
+xset_gr.ret.rg.fill = fillPeaks.chrom(xset_gr.ret.rg)
+
+# done with xcms. Next up: CAMERA
+
+# workaround namespace issue https://support.bioconductor.org/p/69414/
+
+imports = parent.env(getNamespace("CAMERA"))
+unlockBinding("groups", imports)
+imports[["groups"]] = xcms::groups
+lockBinding("groups", imports)
+
+# perform isotope peak identification using CAMERA
+
+library(CAMERA)
+
+xset_a = annotate(xset_gr.ret.rg.fill,
+
+                  quick=FALSE,
+                  sample=NA, # use all samples
+                  nSlaves=4, # use 4 sockets
+
+                  # group FWHM settings
+                  # using defaults for now
+
+                  sigma=6,
+                  perfwhm=0.6,
+
+                  # groupCorr settings
+                  # using defaults for now
+
+                  cor_eic_th=0.75,
+                  graphMethod="hcs",
+                  pval=0.05,
+                  calcCiS=TRUE,
+                  calcIso=TRUE,
+                  calcCaS=FALSE, # weird results with this set to TRUE
+
+                  # findIsotopes settings
+
+                  maxcharge=4,
+                  maxiso=4,
+                  minfrac=0.5, # 0.25?
+
+                  # adduct annotation settings
+
+                  psg_list=NULL,
+                  rules=NULL,
+                  polarity=subset.polarity,
+                  multiplier=3,
+                  max_peaks=100,
+
+                  # common to multiple tasks
+
+                  intval="into",
+                  ppm=2.5,
+                  mzabs=0.0015
+
+                  )
+
+cleanParallel(xset_a) # kill sockets
 ```
 
