@@ -8,6 +8,10 @@ Assumes mzXML files of a given ion mode are in the current working directory.
 setwd("/path/to/my/mzxml/files")
 mzXMLfiles <- list.files(".", full.names=TRUE)
 
+# set this to whichever ion mode you're using
+
+subset.polarity <- "negative"
+
 # peak-picking parameters
 
 # "non-optimized" settings listed here are based on recommended "HPLC/Orbitrap settings"
@@ -111,13 +115,6 @@ xset_gr.ret.rg.fill = fillPeaks.chrom(xset_gr.ret.rg)
 
 # done with xcms. Next up: CAMERA
 
-# workaround namespace issue https://support.bioconductor.org/p/69414/
-
-imports = parent.env(getNamespace("CAMERA"))
-unlockBinding("groups", imports)
-imports[["groups"]] = xcms::groups
-lockBinding("groups", imports)
-
 # perform isotope peak identification using CAMERA
 
 library(CAMERA)
@@ -169,6 +166,8 @@ xset_a = annotate(xset_gr.ret.rg.fill,
 cleanParallel(xset_a) # kill sockets
 
 # LOBSTAHS
+
+library(LOBSTAHS)
 
 screened <- doLOBscreen(xset_a, match.ppm = 2.5)
 ```
