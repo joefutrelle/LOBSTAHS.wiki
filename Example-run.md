@@ -172,5 +172,9 @@ xset_a = annotate(xset_gr.ret.rg.fill,
                   )
 
 cleanParallel(xset_a) # kill sockets
+
+# LOBSTAHS
+
+screened <- doLOBscreen(xset_a, match.ppm = 2.5)
 ```
 
