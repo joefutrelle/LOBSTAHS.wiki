@@ -1,2 +1,2 @@
-[[Linux installation]]
-[[Example run]]
+* [[Linux installation]]
+* [[Example run]]
