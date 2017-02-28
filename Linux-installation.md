@@ -23,6 +23,7 @@ In R:
 ```
 source("https://bioconductor.org/biocLite.R")
 biocLite()
+biocLite("devtools")
 biocLite("CAMERA")
 ```
 
@@ -33,8 +34,6 @@ Note: the last step above will take a very long time, as large packages such as 
 In R:
 
 ```
-source("https://bioconductor.org/biocLite.R")
-biocLite("devtools")
 library(devtools)
 install_github("vanooylipidomics/LOBSTAHS")
 ```
