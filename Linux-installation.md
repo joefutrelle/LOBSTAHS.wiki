@@ -24,3 +24,5 @@ source("https://bioconductor.org/biocLite.R")
 biocLite()
 biocLite("CAMERA")
 ```
+
+Note: the last step above will take a very long time, as large packages such as mzR are built from source.
