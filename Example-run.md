@@ -33,7 +33,6 @@ centW.mzCenterFun = c("wMean")
 centW.verbose.columns = TRUE
 centW.integrate = 1
 centW.profparam = list(step=0.001) # setting this very low, per Jan Stanstrup
-centW.nSlaves = 4
 
 # perform peak picking with xcms
 
@@ -51,8 +50,7 @@ xset_centWave = xcmsSet(mzXMLfiles,
                         snthresh = centW.snthresh,
                         integrate = centW.integrate,
                         prefilter = centW.prefilter,
-                        mzCenterFun = centW.mzCenterFun,
-                        nSlaves = centW.nSlaves
+                        mzCenterFun = centW.mzCenterFun
 )
 
 # loess parameters
