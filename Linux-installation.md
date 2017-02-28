@@ -1,12 +1,12 @@
 ## Install xcms, CAMERA, and LOBSTAHS under Linux (Debian Jessie)
 
 ```
-apt-get install -y libnetcdf-dev libssl-dev
+apt-get install -y libnetcdf-dev libssl-dev software-properties-common
 ```
 
 ```
-apt-key adv --keyserver keyserver.debian.org --recv-keys E298A3A825C0D65DFD57CBB651716619E084DAB9
-add-apt-repository 'deb [arch=amd64,i386] https://cran.rstudio.com/bin/linux/debian jessie/'
+apt-key adv --keyserver keys.gnupg.net --recv-key 6212B7B7931C4BB16280BA1306F90DE5381BA480
+add-apt-repository 'deb http://cran.rstudio.com/bin/linux/debian jessie-cran3/'
 apt-get update
 apt-get install r-base
 ```
