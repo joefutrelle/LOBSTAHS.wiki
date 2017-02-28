@@ -3,10 +3,6 @@
 Assumes mzXML files of a given ion mode are in the current working directory.
 
 ```R
-# load libraries
-
-library(xcms)
-
 # list directory
 
 setwd("/path/to/my/mzxml/files")
@@ -41,6 +37,7 @@ centW.nSlaves = 4
 
 # perform peak picking with xcms
 
+library(xcms)
 xset_centWave = xcmsSet(mzXMLfiles,
                         method = "centWave",
                         profparam = centW.profparam,
