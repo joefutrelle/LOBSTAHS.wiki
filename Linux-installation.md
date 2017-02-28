@@ -3,7 +3,7 @@
 ### Install prereqs
 
 ```
-apt-get install -y libnetcdf-dev libssl-dev software-properties-common
+apt-get install -y libnetcdf-dev libssl-dev software-properties-common libcurl4-openssl-dev
 ```
 
 ### Install R from CRAN Debian repository
@@ -26,3 +26,14 @@ biocLite("CAMERA")
 ```
 
 Note: the last step above will take a very long time, as large packages such as mzR are built from source.
+
+### Install LOBSTAHS from GitHub
+
+In R:
+
+```
+source("https://bioconductor.org/biocLite.R")
+biocLite("devtools")
+library(devtools)
+install_github("vanooylipidomics/LOBSTAHS")
+```
