@@ -15,6 +15,7 @@ apt-get update
 apt-get install r-base
 ```
 
+Note: the keyserver and repository for Ubuntu are different, see [this link](https://www.digitalocean.com/community/tutorials/how-to-install-r-on-ubuntu-16-04-2) for details
 ### Install Bioconductor prereqs
 
 In R:
