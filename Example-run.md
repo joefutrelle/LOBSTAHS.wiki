@@ -13,8 +13,9 @@ mzXMLfiles <- list.files(".", full.names=TRUE)
 # set this to whatever your ion mode is
 subset.polarity <- "negative"
 
-# "non-optimized" settings listed here are based on recommended "HPLC/Orbitrap settings" from Table 1 of Patti et al.,
-# 2012, "Meta-analysis of untargeted metabolomic data from multiple profiling experiment," Nature Protocols 7: 508-516
+# "non-optimized" settings listed here are based on recommended "HPLC/Orbitrap settings"
+# from Table 1 of Patti et al., 2012, "Meta-analysis of untargeted metabolomic data
+# from multiple profiling experiment," Nature Protocols 7: 508-516
 
 centW.min_peakwidth = 10
 centW.max_peakwidth = 45 # lowered from Patti et al. recommended HPLC setting of 60
