@@ -8,9 +8,6 @@ Assumes mzXML files of a given ion mode are in the current working directory.
 setwd("/path/to/my/mzxml/files")
 mzXMLfiles <- list.files(".", full.names=TRUE)
 
-# set this to whatever your ion mode is
-subset.polarity <- "negative"
-
 # peak-picking parameters
 
 # "non-optimized" settings listed here are based on recommended "HPLC/Orbitrap settings"
