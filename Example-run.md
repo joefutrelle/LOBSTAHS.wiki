@@ -25,6 +25,8 @@ centW.snthresh = 10
 centW.prefilter = c(3,7500) # 3.5k recommended by Patti et al. appears to be too low
 centW.noise = 500
 
+# other globally applicable settings
+
 centW.fitgauss = TRUE
 centW.sleep = 1
 centW.mzCenterFun = c("wMean")
@@ -32,6 +34,8 @@ centW.verbose.columns = TRUE
 centW.integrate = 1
 centW.profparam = list(step=0.001) # setting this very low, per Jan Stanstrup
 centW.nSlaves = 4
+
+# perform peak picking with xcms
 
 xset_centWave = xcmsSet(mzXMLfiles,
                         method = "centWave",
